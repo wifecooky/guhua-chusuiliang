@@ -64,16 +64,88 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css?v=6" />
-  </head>
+    <link rel="stylesheet" href="./style.css?v=8" />
+  <style>
+:root{--ink:#321e17;--paper:#f7f1e4;--ink-soft:#594332;--accent:#932e17;--max-width:1280px;scroll-padding-top:16px;scroll-behavior:smooth}
+[hidden]{display:none!important}
+.page{padding-block:0 56px}
+.museum,.museum div,.album div,.catalog,.catalog div{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.museum{padding:20px 0}
+.museum a,.album a,.explore{text-decoration:none;color:inherit}
+.museum>a{letter-spacing:.1em;font-size:22px;font-weight:700}
+.museum b{font-size:.75em;color:var(--accent);margin-left:7px}
+.museum a:hover,.album a:hover{text-decoration:underline}
+#exhibit{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:clamp(34px,4.5vw,65px) 6%;border:1px solid #a1653b;color:#f8e1b8;background:repeating-linear-gradient(90deg,#1201010c 0 1px,transparent 1px 4px),linear-gradient(112deg,#802712,#6b1f12 56%,#4d1913);outline:1px solid #d3a164aa;outline-offset:-10px}
+.masthead{text-align:left;margin:0;padding:0 10px 0 0;border:none}
+.masthead .title{font-size:clamp(70px,8vw,121px);color:#ffefc9;margin:20px 0;line-height:1.13;letter-spacing:.07em}
+.masthead .subtitle,.masthead .kicker{color:#e3c396;margin:0}
+.masthead .kicker{font-size:15px}
+.quote-ink{font-size:clamp(17px,1.7vw,25px);margin:36px 0 32px;letter-spacing:.06em}
+.explore{display:inline-block;padding:14px 23px;background:#faeac4;color:#6a2417;font-weight:700}
+.album{width:100%;max-width:425px;justify-self:center}
+.album #leafLink{display:block;width:100%;background:#352424;padding:12px;border:1px solid #ab8c5a;box-shadow:0 18px 36px #1a090738}
+.album img{height:clamp(320px,35vw,470px);width:100%;display:block;object-fit:cover;border:5px double #b6996e}
+.album div{margin-top:14px}
+.album button{font:400 23px/1.2 system-ui;color:#f1d49d;background:none;border:1px solid #ecc28b75;width:46px;height:42px;cursor:pointer}
+.album button:hover{color:#652310;background:#f1d49d}
+.essay,.feature,.bio,footer{max-width:800px;margin-inline:auto}
+.essay{margin-top:42px}
+.feature{background:#f1e5ca;border-left-color:var(--accent)}
+.works{max-width:1000px;margin:68px auto 0}
+.catalog{gap:16px;flex-wrap:wrap;padding:18px 0;border-block:1px solid var(--rule);margin:28px 0}
+.catalog div{flex-wrap:wrap;gap:7px;justify-content:start}
+.catalog input,.catalog button,#allAgain{font:inherit;font-size:15px;color:inherit;background:none;border:1px solid var(--rule);padding:10px 14px;min-height:44px}
+.catalog input{flex:1;min-width:180px}
+.catalog button,#allAgain{cursor:pointer}
+.catalog [aria-pressed=true],.catalog button:hover{background:var(--accent);color:#fff}
+.catalog output{color:var(--accent);font-weight:700}
+.timeline{padding:0;max-width:none;margin:0}
+.timeline:before{display:none}
+.timeline .timeline__item{display:grid;grid-template-columns:70px 164px 1fr;gap:26px;align-items:center;border-bottom:1px solid var(--rule);padding:24px 0;margin:0}
+.timeline .timeline__year{position:static;font-size:21px;width:auto;align-self:center}
+.thumb{display:block;height:135px;background:#221e19;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.thumb:hover img{transform:scale(1.08)}
+.timeline__content{min-width:0}
+@media(max-width:760px){
+ .page{padding-inline:16px}.museum{padding:16px 0}.museum div{font-size:14px;gap:14px}.museum>a{font-size:18px}
+ #exhibit{grid-template-columns:1fr;padding:33px 23px 24px;gap:24px}
+ .masthead{padding:0;text-align:center}
+ .masthead .title{font-size:clamp(54px,14vw,78px);margin-block:12px}
+ .masthead .subtitle,.masthead .kicker{font-size:14px}
+ .quote-ink{margin:13px 0 16px;font-size:16px}
+ .explore{padding:10px 17px}
+ .album{max-width:310px}.album img{height:auto;aspect-ratio: .89}.album div{gap:5px;font-size:14px}
+ .album #leafLink{padding:7px}
+ .timeline .timeline__item{grid-template-columns:minmax(76px,25%) 1fr;grid-template-rows:auto 1fr;align-items:start;gap:10px 16px;padding-block:20px}
+ .timeline .timeline__year{font-size:16px;grid-row:2;align-self:start;text-align:center}
+ .timeline .timeline__content{grid-area:1/2/3/3}
+ .thumb{height:96px}
+ .catalog{gap:10px}.catalog div{order:3}.catalog button{padding:9px;font-size:14px}
+}
+@media(max-width:356px){.museum div{gap:8px}.museum b{margin-left:0}.album div{font-size:12px}}
+
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
   <body>
     <main class="page">
+      <nav class="museum"><a href="#exhibit">古画 <b>书家</b></a><div><a href="#bio">生平</a><a href="#works">作品年表</a><a href="./yinfujing/">读字帖 ↗</a></div></nav>
+      <div id="exhibit">
       <header class="masthead">
         <p class="kicker">古画 · 书家 · 第一篇</p>
         <h1 class="title">褚遂良</h1>
         <p class="subtitle">596 – 658 · 唐 · 初唐四家之一</p>
-      </header>
 
+        <p class="quote-ink">如美人婵娟，似不胜罗绮。</p>
+        <a class="explore" href="#works">浏览十七件作品　↓</a>
+      </header>
+      <div class="album">
+        <a id="leafLink" href="./yinfujing/"><img src="./assets/yfj-leaves/01.jpg" id="leafImage" alt="大字阴符经　第一开"></a>
+        <div><button id="leafPrev" aria-label="上一开">←</button><a id="leafInfo" href="./yinfujing/" aria-live="polite">大字阴符经　01 / 24</a><button id="leafNext" aria-label="下一开">→</button></div>
+      </div>
+    </div>
       <article class="essay">
         <p class="lede">
           褚遂良是一位在法度里长出柔韧的人——
@@ -102,7 +174,7 @@
       </a>
 
       <!-- 书家侧写 -->
-      <article class="bio" aria-label="关于褚遂良">
+      <article class="bio" id="bio" aria-label="关于褚遂良">
         <header class="bio__head">
           <p class="bio__kicker">书家侧写</p>
           <h2 class="bio__title">一个在法度里被折断的人</h2>
@@ -152,7 +224,7 @@
       </article>
 
       <!-- 作品年表 -->
-      <section class="works" aria-label="褚遂良作品年表">
+      <section class="works" id="works" aria-label="褚遂良作品年表">
         <header class="works__head">
           <p class="bio__kicker">作品年表</p>
           <h2 class="bio__title">传世十七件</h2>
@@ -164,6 +236,12 @@
           </p>
         </header>
 
+        <div class="catalog">
+          <input id="catalogSearch" type="search" placeholder="搜作品名、年份、馆藏" aria-label="在十七件作品里搜索">
+          <div role="group" aria-label="筛选作品"><button data-show="all" aria-pressed="true">全部</button><button data-show="roll">字级卷轴</button><button data-show="regular">楷书</button><button data-show="running">行书</button><button data-show="unknown">传或未系年</button></div>
+          <output id="matches" aria-live="polite">17 件</output>
+        </div>
+        <p hidden id="emptyResult">没有找到匹配的作品。<button id="allAgain">清除筛选</button></p>
         <ol class="timeline">
 
           <!-- 已系年 9 件 -->
@@ -363,7 +441,7 @@
                 题签说它是褚摹，笔法却更像米芾——现代学界认为是宋人钩摹米芾临王的仿本。
               </p>
               <a class="timeline__link timeline__link--strong" href="./works/changfeng/">进入作品页 →</a>
-              
+
             </div>
           </li>
 
@@ -393,5 +471,39 @@
       });
     </script>
     <script src="./lightbox.js?v=1"></script>
-  </body>
+  <script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ let leaf=0,filter='all';
+ function turn(step) {
+   leaf=(leaf+step+24)%24;const num=String(leaf+1).padStart(2,'0');
+   el('leafImage').src='./assets/yfj-leaves/'+num+'.jpg';
+   el('leafImage').alt='大字阴符经　第'+(leaf+1)+'开';
+   el('leafInfo').textContent='大字阴符经　'+num+' / 24';
+ }
+ el('leafPrev').onclick=()=>turn(-1);el('leafNext').onclick=()=>turn(1);
+ const books=[...document.querySelectorAll('.timeline__item')].map(li=>{
+   const href=li.querySelector('.timeline__link').getAttribute('href');
+   const directory=href.includes('yinfujing')?'yfj-leaves':href.replace(/^\.\//,'').replace(/\/$/,'');
+   const a=document.createElement('a');a.href=href;a.className='thumb';
+   const img=new Image();img.alt=li.querySelector('.timeline__title').textContent.trim();img.loading='lazy';img.src='./assets/'+directory+'/01.jpg';
+   a.append(img);li.insertBefore(a,li.querySelector('.timeline__content'));
+   const meta=li.querySelector('.timeline__meta').textContent;
+   return {li,all:true,roll:/\/(kushufu|yanta|yinfujing)\//.test(href),regular:meta.includes('楷书'),running:meta.includes('行书'),unknown:li.querySelector('.timeline__year').textContent.trim()==='—',text:li.textContent.replace(/\s/g,'')};
+ });
+ const buttons=[...document.querySelectorAll('[data-show]')];
+ function updateList(){
+   const term=el('catalogSearch').value.replace(/\s/g,'');
+   buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.show===filter));
+   const matched=books.filter(b=>!(b.li.hidden=!(b[filter]&&b.text.includes(term))));
+   document.querySelector('.timeline__divider').hidden=!matched.some(b=>b.unknown);
+   el('matches').textContent=matched.length+' 件';
+   el('emptyResult').hidden=!!matched.length;
+ }
+ buttons.forEach(b=>b.onclick=()=>{filter=b.dataset.show;updateList()});
+ el('catalogSearch').oninput=updateList;
+ el('allAgain').onclick=()=>{filter='all';el('catalogSearch').value='';updateList()};
+})();
+</script>
+</body>
 </html>

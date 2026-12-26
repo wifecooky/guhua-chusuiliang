@@ -137,8 +137,13 @@
     root.appendChild(overlay);
     activeOverlay = overlay;
 
+    function retireOverlay() {
+      overlay.remove();
+      if (activeOverlay === overlay) activeOverlay = null;
+    }
     try {
       const writer = HanziWriter.create(oid, ch.dataset.ch, {
+        onLoadCharDataError: retireOverlay,
         width: size,
         height: size,
         padding: 8,
@@ -150,10 +155,9 @@
         outlineColor: "rgba(139, 26, 26, 0.18)",
         radicalColor: "#8b1a1a",
       });
-      writer.animateCharacter();
+      Promise.resolve(writer.animateCharacter()).catch(retireOverlay);
     } catch (e) {
-      overlay.remove();
-      activeOverlay = null;
+      retireOverlay();
     }
   }
 
